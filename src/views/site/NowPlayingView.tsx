@@ -6,14 +6,13 @@ import type { ImageCell } from "../../types";
 import { getImageUrl } from "../../utils";
 
 export const NowPlayingView = () => {
-  const navigate = useNavigate();
   const { data } = useTmdb(`/movie/now_playing`, {});
 
-  /*const gridData: ImageCell[] = (data?.results ?? []).map((result) => ({
+  const gridData: ImageCell[] = (data?.results ?? []).map((result) => ({
     id: result.id,
     imageUrl: getImageUrl(result.poster_path),
     primaryText: result.original_title,
-  }));*/
+  }));
 
   if (!data) {
     return <Loading />;
