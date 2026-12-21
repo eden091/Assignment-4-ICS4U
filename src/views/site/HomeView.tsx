@@ -1,6 +1,10 @@
 import { Avatar, Box, Button, Container, Flex, Grid, Heading, Text, Link } from "@radix-ui/themes";
+import { GitHubLogoIcon, LinkedInLogoIcon } from "@radix-ui/react-icons";
+import { useNavigate } from "react-router-dom";
 
 export const HomeView = () => {
+  const navigate = useNavigate();
+
   return (
     <Container size="4">
       <Flex align="center" direction="column" height="100vh">
@@ -81,7 +85,7 @@ export const HomeView = () => {
             <Heading align="center" size="9">
               TMDB Explorer
             </Heading>
-            <Button color="indigo" size="3" variant="solid">
+            <Button color="indigo" size="3" variant="solid" onClick={() => navigate(`/movie/now_playing`)}>
               Enter
             </Button>
             <Grid columns="4" gap="5">
@@ -89,13 +93,24 @@ export const HomeView = () => {
             </Grid>
           </Flex>
         </Flex>
-        <Box p="5" width="..." style={{ borderTop: "1px solid var(--gray-6)" }}>
+        <Box p="5" width="100%" style={{ borderTop: "1px solid var(--gray-6)" }}>
           <Flex align="center" justify="between">
             <Text size="2" color="gray">
               Built with React, Vite, Radix UI and React Router
             </Text>
-            <Flex align='center' gap='4'>
-              <Link href='' color='sky'></Link>
+            <Flex align="center" gap="4">
+              <Link href="https://github.com/eden091/Assignment-4-ICS4U" target="_blank" rel="noreferrer" underline="auto" color="indigo">
+                <Flex align="center" gap="2">
+                  <GitHubLogoIcon width="25" height="25" />
+                  GitHub
+                </Flex>
+              </Link>
+              <Link href="https://github.com/eden091/Assignment-4-ICS4U" target="_blank" rel="noreferrer" underline="auto" color="indigo">
+                <Flex align="center" gap="2">
+                  <LinkedInLogoIcon width="25" height="25" />
+                  LinkedIn
+                </Flex>
+              </Link>
             </Flex>
           </Flex>
         </Box>
