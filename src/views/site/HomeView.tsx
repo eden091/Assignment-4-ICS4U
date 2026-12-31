@@ -1,9 +1,23 @@
 import { Avatar, Box, Button, Container, Flex, Grid, Heading, Text, Link } from "@radix-ui/themes";
 import { GitHubLogoIcon, LinkedInLogoIcon } from "@radix-ui/react-icons";
+import { useTmdb } from "../../hooks";
+import { ImageGrid } from "../../components";
+import type { ImageCell, ListsResponse } from "../../types";
 import { useNavigate } from "react-router-dom";
+import { getImageUrl } from "../../utils";
+import { MOVIE_ENDPOINT } from "@ics4u-assignment-04/constants";
+
+const params = {};
 
 export const HomeView = () => {
   const navigate = useNavigate();
+  const { data } = useTmdb<ListsResponse>(`${MOVIE_ENDPOINT}/now_playing`, params);
+  
+
+  const gridData: ImageCell[] = (data?.results ?? []).slice(0, 4).map((result) => ({
+      id: result.id,
+      imageUrl: getImageUrl(result.poster_path),
+    }));
 
   return (
     <Container size="4">
@@ -88,9 +102,7 @@ export const HomeView = () => {
             <Button color="indigo" size="3" variant="solid" onClick={() => navigate(`/movie/now_playing`)}>
               Enter
             </Button>
-            <Grid columns="4" gap="5">
-              posters
-            </Grid>
+            <ImageGrid images={gridData} columns='4' />
           </Flex>
         </Flex>
         <Box p="5" width="100%" style={{ borderTop: "1px solid var(--gray-6)" }}>

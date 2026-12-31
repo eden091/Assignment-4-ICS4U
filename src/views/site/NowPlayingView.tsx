@@ -1,5 +1,5 @@
 import { Flex, Section, TabNav } from "@radix-ui/themes";
-import { NavLink } from "react-router-dom";
+import { useNavigate, NavLink } from "react-router-dom";
 import { ImageGrid, Loading } from "../../components";
 import { MOVIE_ENDPOINT } from "../../constants";
 import { useTmdb } from "../../hooks";
@@ -9,6 +9,7 @@ import { getImageUrl } from "../../utils";
 const params = {};
 
 export const NowPlayingView = () => {
+  const navigate = useNavigate();
   const { data } = useTmdb<ListsResponse>(`${MOVIE_ENDPOINT}/now_playing`, params);
 
   const gridData: ImageCell[] = (data?.results ?? []).map((result) => ({
@@ -16,6 +17,10 @@ export const NowPlayingView = () => {
     imageUrl: getImageUrl(result.poster_path),
     primaryText: result.original_title,
   }));
+
+  const handleClick = (image: ImageCell) => {
+    navigate(`/movie/${image.id}/summary`);
+  };
 
   if (!data) {
     return <Loading />;
@@ -39,7 +44,7 @@ export const NowPlayingView = () => {
           </TabNav.Link>
         </TabNav.Root>
 
-        <ImageGrid images={gridData} />
+        <ImageGrid images={gridData} onClick={handleClick} />
       </Flex>
     </Section>
   );
