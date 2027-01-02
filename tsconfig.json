@@ -20,5 +20,5 @@
       "@ics4u-assignment-04/*": ["./src/*"]
     }
   },
-  "include": ["**/*.ts", "**/*.tsx"]
+  "include": ["**/*.ts", "**/*.tsx", "src/views/site/summary"]
 }
