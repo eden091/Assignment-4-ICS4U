@@ -8,23 +8,21 @@ import { useParams } from "react-router-dom";
 export const Trailers = () => {
   const { id } = useParams();
 
-  const { data } = useTmdb<VideosResponse>(`${MOVIE_ENDPOINT}/${id}/videos`, { append_to_response: "videos" });
-
-  const trailerVideo =
-    data?.videos?.results.find(
-      (video: { site: string; type: string; name: string }) =>
-        video.site === "YouTube" && video.type === "Trailer" && video.name?.toLowerCase().includes("official"),
-    ) || data?.videos?.results.find((video: { site: string; type: string }) => video.site === "YouTube" && video.type === "Trailer");
+  const { data } = useTmdb<VideosResponse>(`${MOVIE_ENDPOINT}/${id}/videos`, {});
 
   if (!data) {
     return <Loading />;
   }
 
+  const trailerVideos = data.results.filter(
+    (video) => video.site === "YouTube" && video.type === "Trailer",
+  );
+
   return (
     <ScrollArea type="auto" scrollbars="vertical">
       <Section size="1">
         <Grid columns="2" gap="3">
-          {trailerVideo.map((video) => (
+          {trailerVideos.map((video) => (
             <AspectRatio key={video.id} ratio={16 / 9}>
               <iframe
                 allowFullScreen
