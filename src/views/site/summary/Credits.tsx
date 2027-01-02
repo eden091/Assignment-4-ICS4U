@@ -11,7 +11,7 @@ const params = {};
 export const Credits = () => {
   const { id } = useParams();
 
-  const { data } = useTmdb<CreditsResponse>(`${MOVIE_ENDPOINT}/${id}`, params);
+  const { data } = useTmdb<CreditsResponse>(`${MOVIE_ENDPOINT}/${id}/credits`, params);
 
   if (!data) {
     return <Loading />;
@@ -39,12 +39,10 @@ export const Credits = () => {
                 width: "100%",
               }}
             />
-
             <Flex direction="column" p="3">
               <Heading size="3" align="center">
                 {actor.name}
               </Heading>
-
               <Text size="3" weight="bold" align="center" color="accent">
                 {actor.character}
               </Text>

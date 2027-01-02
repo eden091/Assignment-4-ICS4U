@@ -1,5 +1,4 @@
-import { Callout, Dialog, Flex, Grid, Heading, Inset, ScrollArea, Section, TabNav, Text } from "@radix-ui/themes";
-import { NavLink } from "react-router-dom";
+import { Callout, Flex, Grid, ScrollArea, Section, Text } from "@radix-ui/themes";
 import { Loading } from "../../../components";
 import { MOVIE_ENDPOINT } from "../../../constants";
 import { useTmdb } from "../../../hooks";
@@ -11,7 +10,7 @@ const params = {};
 export const Summary = () => {
   const { id } = useParams();
 
-  const { data } = useTmdb<MediaResponse>(`${MOVIE_ENDPOINT}/${id}`, params);
+  const { data } = useTmdb<MediaResponse>(`${MOVIE_ENDPOINT}/${id}/summary`, params);
 
   if (!data) {
     return <Loading />;

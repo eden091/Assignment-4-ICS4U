@@ -1,5 +1,5 @@
 import { Dialog, Flex, Grid, Heading, Inset, TabNav } from "@radix-ui/themes";
-import { NavLink } from "react-router-dom";
+import { NavLink, Outlet } from "react-router-dom";
 import { Loading } from "../components";
 import { MOVIE_ENDPOINT } from "../constants";
 import { useTmdb } from "../hooks";
@@ -70,6 +70,9 @@ export const SummaryLayout = () => {
                   <NavLink to={`/movie/${id}/reviews`}>Reviews</NavLink>
                 </TabNav.Link>
               </TabNav.Root>
+              <main>
+                <Outlet />
+              </main>
             </Flex>
           </Grid>
         </Flex>
