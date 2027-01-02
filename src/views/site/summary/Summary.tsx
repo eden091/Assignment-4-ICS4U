@@ -10,7 +10,7 @@ const params = {};
 export const Summary = () => {
   const { id } = useParams();
 
-  const { data } = useTmdb<MediaResponse>(`${MOVIE_ENDPOINT}/${id}/summary`, params);
+  const { data } = useTmdb<MediaResponse>(`${MOVIE_ENDPOINT}/${id}`, params);
 
   if (!data) {
     return <Loading />;

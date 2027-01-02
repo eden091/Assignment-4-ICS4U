@@ -1,6 +1,6 @@
 import { GitHubLogoIcon, LinkedInLogoIcon } from "@radix-ui/react-icons";
-import { Box, Container, Flex, Heading, SegmentedControl, TabNav, Text, TextField } from "@radix-ui/themes";
-import { Link, Outlet } from "react-router-dom";
+import { Box, Container, Flex, Heading, SegmentedControl, Text, TextField } from "@radix-ui/themes";
+import { Link, NavLink, Outlet } from "react-router-dom";
 
 export const MainLayout = () => {
   return (
@@ -9,17 +9,71 @@ export const MainLayout = () => {
         <Flex direction="column" gap="3" p="5" style={{ borderBottom: "1px solid var(--gray-6)", width: "100%" }}>
           <Flex align="center" gap="4" justify="between" wrap="wrap">
             <Flex align="center" gap="6">
-              <Heading as="h1" size="6">
-                TMDB Explorer
-              </Heading>
-              <TabNav.Root aria-label="Main">
-                <TabNav.Link active href="#/movie/now_playing">
-                  Movie
-                </TabNav.Link>
-                <TabNav.Link href="#/tv/airing_today">TV</TabNav.Link>
-                <TabNav.Link href="#/trending/movie?interval=day">Trending</TabNav.Link>
-                <TabNav.Link href="#/genre/movie/action">Genre</TabNav.Link>
-              </TabNav.Root>
+              <Flex align="center" gap="6">
+                <Heading as="h1" size="6">
+                  TMDB Explorer
+                </Heading>
+                <Flex
+                  align="center"
+                  gap="4"
+                  style={{
+                    borderBottom: "1px solid var(--gray-6)",
+                  }}
+                >
+                  <NavLink
+                    style={({ isActive }) => ({
+                      borderBottom: isActive ? "2px solid var(--accent-9)" : "2px solid transparent",
+                      color: isActive ? "var(--gray-12)" : "var(--gray-11)",
+                      fontSize: "var(--font-size-2)",
+                      marginBottom: "-1px",
+                      padding: "8px 12px",
+                      textDecoration: "none",
+                    })}
+                    to="/movie/category/now_playing"
+                  >
+                    Movie
+                  </NavLink>
+                  <NavLink
+                    style={({ isActive }) => ({
+                      borderBottom: isActive ? "2px solid var(--accent-9)" : "2px solid transparent",
+                      color: isActive ? "var(--gray-12)" : "var(--gray-11)",
+                      fontSize: "var(--font-size-2)",
+                      marginBottom: "-1px",
+                      padding: "8px 12px",
+                      textDecoration: "none",
+                    })}
+                    to="/tv/category/airing_today"
+                  >
+                    TV
+                  </NavLink>
+                  <NavLink
+                    style={({ isActive }) => ({
+                      borderBottom: isActive ? "2px solid var(--accent-9)" : "2px solid transparent",
+                      color: isActive ? "var(--gray-12)" : "var(--gray-11)",
+                      fontSize: "var(--font-size-2)",
+                      marginBottom: "-1px",
+                      padding: "8px 12px",
+                      textDecoration: "none",
+                    })}
+                    to="/trending/movie?interval=day"
+                  >
+                    Trending
+                  </NavLink>
+                  <NavLink
+                    style={({ isActive }) => ({
+                      borderBottom: isActive ? "2px solid var(--accent-9)" : "2px solid transparent",
+                      color: isActive ? "var(--gray-12)" : "var(--gray-11)",
+                      fontSize: "var(--font-size-2)",
+                      marginBottom: "-1px",
+                      padding: "8px 12px",
+                      textDecoration: "none",
+                    })}
+                    to="/genre/movie/action"
+                  >
+                    Genre
+                  </NavLink>
+                </Flex>
+              </Flex>
             </Flex>
             <Flex align="center" gap="2">
               <TextField.Root placeholder="Search..." radius="full" size="2" spellCheck={false} variant="surface">
